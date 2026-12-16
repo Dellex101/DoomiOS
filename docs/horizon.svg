@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-labelledby="title">
+<title id="title">DoomiOS · Static recompilation for Apple silicon</title>
+<defs>
+  <radialGradient id="sky" cx="78%" cy="64%" r="63%"><stop stop-color="#d93917"/><stop offset=".37" stop-color="#601f1b"/><stop offset="1" stop-color="#100f15"/></radialGradient>
+  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff0bc"/><stop offset="1" stop-color="#ff6627"/></linearGradient>
+  <pattern id="lines" width="10" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H10" stroke="#130e15" opacity=".23"/></pattern>
+  <pattern id="stars" width="241" height="119" patternUnits="userSpaceOnUse" fill="#fedad1"><circle cx="75" cy="36" r="1"/><circle cx="191" cy="66" r=".8"/><circle cx="108" cy="105" r=".6"/><circle cx="14" cy="89" r=".8"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H1200V330H0Z"/>
+<path fill="url(#stars)" opacity=".6" d="M0 0H1200V230H0Z"/>
+<circle cx="928" cy="176" r="109" fill="url(#sun)"/>
+<circle cx="928" cy="176" r="137" fill="none" stroke="#ffc393" stroke-dasharray="3 8" opacity=".5"/>
+<path fill="#b73721" d="M490 288L722 159L789 194L835 167L883 203L965 174L1002 182L1109 130L1200 168V330H490Z"/>
+<path fill="#80251e" d="M400 304L654 213L714 226L782 182L836 223L868 216L923 239L1088 167L1122 184L1200 159V330H400Z"/>
+<path fill="#3d171a" d="M350 330L688 234L767 247L810 232L906 268L1032 204L1085 213L1147 172L1200 154V330Z"/>
+<path fill="#160f16" d="M0 276L307 294L573 264L674 279L719 260L893 296L1028 259L1071 264L1200 204V330H0Z"/>
+<path fill="url(#lines)" d="M0 0H1200V330H0Z"/>
+<g font-family="monospace" font-weight="bold" font-size="17" letter-spacing="3">
+<text x="65" y="76" fill="#ff8451">ARM64  /  iOS 26+</text>
+<text x="65" y="248" fill="#ffdfce">STATIC RECOMPILATION</text>
+</g>
+<text x="58" y="202" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="128" letter-spacing="-6" fill="#fff4e6">Doom<tspan fill="#ff6135">iOS</tspan></text>
+<path d="M65 279H122M132 279H147M157 279H172" stroke="#ff6333" stroke-width="6"/>
+</svg>

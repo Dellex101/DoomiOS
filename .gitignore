@@ -1,0 +1,49 @@
+# Whitelist: ignore everything, then allow only this project's own code.
+# Never commit gen*/ (code generated from the game), orig.exe / orig_*.dll (links to your game files),
+# build output, game data, external/ (the Mesa checkout) or prebuilt/ (the installer's driver copy).
+/*
+!/.gitignore
+!/.gitmodules
+!/.github/
+!/README.md
+!/LICENSE
+!/Makefile
+!/framework
+!/src/
+!/scripts/
+!/setup/
+!/docs/
+!/tools/
+/tools/*
+!/tools/steam_shortcut.py
+!/tools/import_saves.py
+!/tools/native.txt
+!/tools/patches.txt
+!/tests/
+!/ios/
+/ios/build/
+/ios/app/*.xcodeproj/
+.DS_Store
+__pycache__/
+/ios/app/Assets.xcassets/
+
+# Keep generated, personal and game-derived files out of the source tree.
+/ios/ModData/
+/ios/app/xcuserdata/
+xcuserdata/
+._*
+*.ipa
+*.a
+*.dylib
+*.dll
+*.exe
+*.mobileprovision
+*.p12
+*.p8
+*.log
+*.zip
+*.pindex
+*.tail
+*.xcarchive/
+*.xcuserstate
+*.xcconfig

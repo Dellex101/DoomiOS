@@ -1,0 +1,54 @@
+name: DOOM
+options:
+  bundleIdPrefix: org.example
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  DOOM:
+    type: application
+    platform: iOS
+    sources:
+      # the iOS side (UIKit window system, boot, display, Vulkan bootstrap)
+      - path: ../runtime
+        includes: [cocoa_ios.m, boot_ios.m, display_ios.c, vk_ios.c, mod_ios.m, dashboard.m, saves.m]
+      # the framework runtime, unmodified, except rt.c (patched copy built by ios/Makefile)
+      - path: ../../framework/runtime
+        includes: [teb.c, handles.c, vulkan.c, window.c, bcrypt.c, input.c, xaudio2.c, pdh.c,
+                   system.c, dinput.c, sockets.c, wasapi.c, fiber.c, user32.c, native.c, spvfix.c, xreverb.c,
+                   winhttp.m, gpucapture.m]
+      - path: ../build/gamepad.m
+      - path: ../build/files.c
+      - path: ../build/rt.c
+      - path: ../build/steam.c
+      - path: ../build/kernel32.c
+      - path: ../../src
+        includes: [game.c, native_idtech.c]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.doomios
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_DEBUG_DYLIB: NO
+        ENABLE_PREVIEWS: NO
+        # GetProcAddress resolves Windows runtime functions by name through dlsym.
+        GCC_SYMBOLS_PRIVATE_EXTERN: NO
+        CODE_SIGN_ENTITLEMENTS: DOOM.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Info.plist
+        CLANG_ENABLE_OBJC_ARC: YES
+        GCC_OPTIMIZATION_LEVEL: "1"
+        GCC_WARN_INHIBIT_ALL_WARNINGS: YES
+        GCC_PREPROCESSOR_DEFINITIONS: "kAudioUnitSubType_DefaultOutput=kAudioUnitSubType_RemoteIO"
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/../../framework/runtime $(SRCROOT)/../../framework/third_party/vulkan/include"
+        OTHER_CFLAGS: "-include $(SRCROOT)/../runtime/ios_compat.h -DRT_RELAX_FP"
+        LIBRARY_SEARCH_PATHS: "$(SRCROOT)/../build"
+        OTHER_LDFLAGS: "-lgame -Wl,-force_load,$(SRCROOT)/../build/libsuperscriptx64.a -Wl,-force_load,$(SRCROOT)/../build/libbink2w64.a -Wl,-export_dynamic -framework Metal -framework QuartzCore -framework AudioToolbox -framework CoreAudio -framework AVFAudio -framework GameController -framework CoreHaptics -framework CoreMotion -framework CoreGraphics -framework CoreFoundation"
+    # The Vulkan driver is dlopen'd at run time (vk_ios.c): embedded and signed, not linked.
+    dependencies:
+      - framework: ../build/libvulkan_kosmickrisp.dylib
+        link: false
+        embed: true
+        codeSign: true

@@ -1,0 +1,26 @@
+--- a/src/kosmickrisp/bridge/mtl_command_queue.m
++++ b/src/kosmickrisp/bridge/mtl_command_queue.m
+@@ -11,6 +11,8 @@
+ #include <Metal/MTLEvent.h>
+ #include <objc/runtime.h>
+ #include <stdlib.h>
++#include <dlfcn.h>
++#include <dispatch/dispatch.h>
+ 
+ /* MTL4CommitOptions */
+ mtl_commit_options *
+@@ -41,6 +43,14 @@
+                            ? (enum mtl_command_queue_error)error.code
+                            : MTL_COMMAND_QUEUE_ERROR_NONE,
+             };
++            // Optional host telemetry. Keep the driver usable without a HUD.
++            static dispatch_once_t once;
++            static void (*report)(double, double);
++            dispatch_once(&once, ^{
++               report = dlsym(RTLD_MAIN_ONLY, "doom_record_gpu");
++            });
++            if (report && !error)
++               report(feedback_data.gpu_start, feedback_data.gpu_end);
+             callback(&feedback_data);
+          }
+       }];
