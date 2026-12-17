@@ -1,0 +1,6 @@
+# Instruction patches for the GOG edition of DOOMx64vk.exe (see tools/patches.txt for the Steam build).
+# Video menu, "Graphics API" option: F_1410fdb60 here (Steam F_141102160, -0x4600). Its label table is at
+# 0x1423414b0 (#str_menu_video_opengl, #str_menu_video_vulkan; Steam 0x142343210); start the loop at the Vulkan entry.
+1410fdbe7 C.rbx = 0x1423414b8ull;
+# ... and select entry (r_renderAPI - 1): with OpenGL gone, Vulkan (r_renderAPI 1) is entry 0.
+1410fdcc8 C.rdx = (uint32_t)((uint32_t)C.rax ? (uint32_t)C.rax - 1 : 0);

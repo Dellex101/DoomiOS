@@ -30,6 +30,22 @@ shasum -a 256 -c docs/game.sha256
 
 Check that all three entries say **OK** before continuing. The listed hashes identify the locally tested files. A different release needs separate validation.
 
+### GOG edition
+
+The GOG release of `DOOMx64vk.exe` is a different build from the Steam one, so it has its own address tables. Check it against `docs/game_gog.sha256` instead (the two DLLs are identical to Steam's):
+
+```bash
+shasum -a 256 -c docs/game_gog.sha256
+```
+
+Then, in step 3, replace `make gen` with:
+
+```bash
+make gen NATIVE=tools/native_gog.txt PATCHES=tools/patches_gog.txt
+```
+
+Every other step is the same; `build_assists.sh` detects the edition from the translation. An app built from one edition only runs with that edition's game folder.
+
 ## 3. Translate and compile
 
 The driver script fetches the Mesa revision in [MESA_COMMIT](MESA_COMMIT). Keep local changes out of its disposable checkout under `ios/build/mesa`.

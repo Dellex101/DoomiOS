@@ -14,7 +14,7 @@
 DoomiOS translates the Windows x64 game into C on your Mac, then compiles it for Apple silicon. On your device, the game runs locally. Touch controls, controller mapping and a live performance display sit alongside the original campaign.
 
 > [!IMPORTANT]
-> **Bring your own copy of DOOM (2016).** This unofficial project ships source and build tools only. You build the app locally using your own Windows Steam installation. Keep the resulting app, translated code, game files and mod packs private.
+> **Bring your own copy of DOOM (2016).** This unofficial project ships source and build tools only. You build the app locally using your own Windows Steam or GOG installation. Keep the resulting app, translated code, game files and mod packs private.
 
 ## Getting started
 
@@ -22,10 +22,10 @@ DoomiOS translates the Windows x64 game into C on your Mac, then compiles it for
 | --- | --- |
 | Build machine | Apple silicon Mac, Xcode with the iOS 26 SDK, Homebrew and about 30 GB of working space |
 | Device | iPhone or iPad running iOS or iPadOS 26 or later, Developer Mode enabled, and a compatible signing profile |
-| Game | Windows Steam edition of DOOM (2016) with the Vulkan executable. Allow roughly 74 GB for the game on the device, plus space for the app and saves |
+| Game | Windows Steam or GOG edition of DOOM (2016) with the Vulkan executable ([GOG notes](ios/BUILDING.md#gog-edition)). Allow roughly 74 GB for the game on the device, plus space for the app and saves |
 
 ```sh
-git clone https://github.com/ibuhs/DoomiOS.git
+git clone https://github.com/Dellex101/DoomiOS.git
 cd DoomiOS
 ```
 

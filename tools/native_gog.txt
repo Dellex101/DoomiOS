@@ -1,0 +1,9 @@
+# GOG edition of DOOMx64vk.exe (PE timestamp 0x67bdb6c2, see docs/game_gog.sha256): the same guest functions as
+# tools/native.txt, located in this build by code signature. Steam address and shift in brackets.
+141ea6d20 N_memmove         # MSVC memcpy/memmove: r11=rcx, r10=rdx, overlap check   [Steam 141ea8d60, -0x2040]
+141ea8d90 N_memset          # movabs r9, 0x0101010101010101; imul r9, rdx            [Steam 141eaadd0, -0x2040]
+141ec14c0 N_strlen          # 0x7efefefefefefeff / 0x8101010101010100 word scan       [Steam 141ec3500, -0x2040]
+14154b810 N_inflate_fast    # zlib 1.2.3: refs only the 3 inflate_fast error strings  [Steam 14154e530, -0x2d20]
+14033b420 N_idStr_Cmp       # idStr::Cmp(const char *, const char *)                  [Steam 14033bd20, -0x900]
+14033b3e0 N_idStr_CmpMember # idStr::Cmp(const char *) const, data at +0x10            [Steam 14033bce0, -0x900]
+14033d190 N_idStr_Icmp      # idStr::Icmp: 'A'..'Z' folded on either side             [Steam 14033da90, -0x900]
